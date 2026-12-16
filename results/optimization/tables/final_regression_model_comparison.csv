@@ -1,0 +1,7 @@
+Rank,Stage,Model,Features,MAE (s),RMSE (s),R2,RMSE Improvement over Baseline (%)
+1,Hyperparameter Optimization,Optimized Random Forest,12,0.12997,0.210048,0.882765,67.91563434625478
+2,Feature Engineering,Feature-Engineered Random Forest,12,0.140632,0.223678,0.867329,65.83368210743058
+3,Initial Model,Random Forest,14,0.373127,0.548223,0.223002,16.260153908662932
+4,Initial Model,Linear Regression,14,0.477812,0.618118,0.013568,5.583847838771669
+5,Baseline,DummyRegressor,14,0.493914,0.654674,-0.05564,0.0
+6,Initial Model,Decision Tree,14,0.439365,0.672983,-0.182288,-2.796659100559977

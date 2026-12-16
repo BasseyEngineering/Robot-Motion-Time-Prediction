@@ -1,0 +1,231 @@
+{
+    "project": "Robot Movement Time Prediction",
+    "notebook": "04_motion_time_prediction.ipynb",
+    "created_at": "2026-12-14T15:33:54.493514+01:00",
+    "status": "COMPLETED",
+    "configuration": {
+        "random_state": 42,
+        "cross_validation": "GroupKFold",
+        "cross_validation_folds": 5,
+        "group_column": "pair_id",
+        "training_observations": 800,
+        "training_groups": 40,
+        "reserved_test_observations": 200,
+        "input_features": [
+            "start_j1",
+            "start_j2",
+            "start_j3",
+            "start_j4",
+            "start_j5",
+            "start_j6",
+            "end_j1",
+            "end_j2",
+            "end_j3",
+            "end_j4",
+            "end_j5",
+            "end_j6",
+            "velocity_mm_s",
+            "load_kg"
+        ],
+        "target": "movement_time_s",
+        "target_unit": "seconds",
+        "training_dataset_sha256": "867ce5357c27d34322a0c375398e35dd676010d6c7a7409afd1717dd15b13278",
+        "feature_scaling_performed": false,
+        "hyperparameter_optimization_performed": false,
+        "test_dataset_loaded": false
+    },
+    "baseline": {
+        "model": "DummyRegressor",
+        "strategy": "mean",
+        "cv_mean": {
+            "MAE (s)": 0.49391384375,
+            "RMSE (s)": 0.6546736566163064,
+            "R2": -0.05564002026769037
+        },
+        "cv_std": {
+            "MAE (s)": 0.08293513949787937,
+            "RMSE (s)": 0.16398038744488402,
+            "R2": 0.07028404198163052
+        },
+        "model_path": "models/baseline/motion_time_dummy_regressor.joblib"
+    },
+    "models": {
+        "Linear Regression": {
+            "algorithm": "LinearRegression",
+            "parameters": {
+                "copy_X": true,
+                "fit_intercept": true,
+                "n_jobs": null,
+                "positive": false,
+                "tol": 1e-06
+            },
+            "summary": {
+                "Model": "Linear Regression",
+                "MAE (s)": 0.47781244020928043,
+                "RMSE (s)": 0.6181184374044216,
+                "R2": 0.013567522692896494,
+                "MAE Std (s)": 0.08940652249160926,
+                "RMSE Std (s)": 0.12233583467163466,
+                "R2 Std": 0.2746321381063066,
+                "Train RMSE (s)": 0.491361520903872,
+                "RMSE Gap (s)": 0.12675691650054965,
+                "MAE Improvement (%)": 3.2599619841531506,
+                "RMSE Improvement (%)": 5.583731503848975,
+                "Evaluation Duration (s)": 0.03245216584764421
+            },
+            "oof_metrics": {
+                "MAE (s)": 0.47781244020928043,
+                "RMSE (s)": 0.6277286418629695,
+                "R2": 0.11047681510955787
+            },
+            "nonpositive_oof_predictions": 30,
+            "model_path": "models/motion_time/linear_regression.joblib",
+            "cv_results_path": "results/motion_time/tables/linear_regression_cv_results.csv",
+            "reload_verified": true
+        },
+        "Decision Tree": {
+            "algorithm": "DecisionTreeRegressor",
+            "parameters": {
+                "ccp_alpha": 0.0,
+                "criterion": "squared_error",
+                "max_depth": null,
+                "max_features": null,
+                "max_leaf_nodes": null,
+                "min_impurity_decrease": 0.0,
+                "min_samples_leaf": 1,
+                "min_samples_split": 2,
+                "min_weight_fraction_leaf": 0.0,
+                "monotonic_cst": null,
+                "random_state": 42,
+                "splitter": "best"
+            },
+            "summary": {
+                "Model": "Decision Tree",
+                "MAE (s)": 0.4393650000000001,
+                "RMSE (s)": 0.6729833001194607,
+                "R2": -0.18228810786897823,
+                "MAE Std (s)": 0.1234188860648969,
+                "RMSE Std (s)": 0.1381845584730792,
+                "R2 Std": 0.4414512999488884,
+                "Train RMSE (s)": 7.850462293418875e-18,
+                "RMSE Gap (s)": 0.6729833001194607,
+                "MAE Improvement (%)": 11.044202230867295,
+                "RMSE Improvement (%)": -2.796758861168798,
+                "Evaluation Duration (s)": 0.03198845777660608
+            },
+            "oof_metrics": {
+                "MAE (s)": 0.43936499999999995,
+                "RMSE (s)": 0.6842386279654197,
+                "R2": -0.05688700623378784
+            },
+            "nonpositive_oof_predictions": 0,
+            "model_path": "models/motion_time/decision_tree_regressor.joblib",
+            "cv_results_path": "results/motion_time/tables/decision_tree_cv_results.csv",
+            "reload_verified": true
+        },
+        "Random Forest": {
+            "algorithm": "RandomForestRegressor",
+            "parameters": {
+                "bootstrap": true,
+                "ccp_alpha": 0.0,
+                "criterion": "squared_error",
+                "max_depth": null,
+                "max_features": 1.0,
+                "max_leaf_nodes": null,
+                "max_samples": null,
+                "min_impurity_decrease": 0.0,
+                "min_samples_leaf": 1,
+                "min_samples_split": 2,
+                "min_weight_fraction_leaf": 0.0,
+                "monotonic_cst": null,
+                "n_estimators": 100,
+                "n_jobs": -1,
+                "oob_score": false,
+                "random_state": 42,
+                "verbose": 0,
+                "warm_start": false
+            },
+            "summary": {
+                "Model": "Random Forest",
+                "MAE (s)": 0.37312665,
+                "RMSE (s)": 0.5482226349562063,
+                "R2": 0.22300163404555778,
+                "MAE Std (s)": 0.17369124577074624,
+                "RMSE Std (s)": 0.2228529750409284,
+                "R2 Std": 0.4125173630899143,
+                "Train RMSE (s)": 0.007471981279188434,
+                "RMSE Gap (s)": 0.5407506536770178,
+                "MAE Improvement (%)": 24.45511404032194,
+                "RMSE Improvement (%)": 16.26016574583042,
+                "Evaluation Duration (s)": 0.8439272919204086
+            },
+            "oof_metrics": {
+                "MAE (s)": 0.37312664999999995,
+                "RMSE (s)": 0.5833342234654161,
+                "R2": 0.2318460014884155
+            },
+            "nonpositive_oof_predictions": 0,
+            "model_path": "models/motion_time/random_forest_regressor.joblib",
+            "cv_results_path": "results/motion_time/tables/random_forest_cv_results.csv",
+            "reload_verified": true
+        }
+    },
+    "selected_candidate": {
+        "model": "Random Forest",
+        "selection_metric": "Mean validation RMSE",
+        "selection_stage": "Initial model comparison",
+        "performance": {
+            "Model": "Random Forest",
+            "MAE (s)": 0.37312665,
+            "RMSE (s)": 0.5482226349562063,
+            "R2": 0.22300163404555778,
+            "MAE Std (s)": 0.17369124577074624,
+            "RMSE Std (s)": 0.2228529750409284,
+            "R2 Std": 0.4125173630899143,
+            "Train RMSE (s)": 0.007471981279188434,
+            "RMSE Gap (s)": 0.5407506536770178,
+            "MAE Improvement (%)": 24.45511404032194,
+            "RMSE Improvement (%)": 16.26016574583042,
+            "Evaluation Duration (s)": 0.8439272919204086
+        },
+        "model_path": "models/motion_time/random_forest_regressor.joblib",
+        "final_model": false
+    },
+    "model_reload_verification": {
+        "Linear Regression": true,
+        "Decision Tree": true,
+        "Random Forest": true
+    },
+    "output_files": [
+        "models/motion_time/linear_regression.joblib",
+        "models/motion_time/decision_tree_regressor.joblib",
+        "models/motion_time/random_forest_regressor.joblib",
+        "results/motion_time/tables/regression_model_comparison.csv",
+        "results/motion_time/tables/regression_generalization_comparison.csv",
+        "results/motion_time/tables/linear_regression_cv_results.csv",
+        "results/motion_time/tables/decision_tree_cv_results.csv",
+        "results/motion_time/tables/random_forest_cv_results.csv",
+        "results/motion_time/tables/regression_oof_predictions.csv",
+        "results/motion_time/figures/regression_model_comparison.png",
+        "results/motion_time/figures/regression_generalization_comparison.png",
+        "results/motion_time/figures/best_regression_actual_vs_predicted.png",
+        "results/motion_time/motion_regression_results.json"
+    ],
+    "next_notebook": "05_reachability_classification.ipynb",
+    "completed_at": "2026-12-14T15:33:54.505375+01:00",
+    "final_verification": {
+        "predictive_models_trained": 3,
+        "predictive_models_saved": 3,
+        "total_models_compared": 4,
+        "cross_validation_folds": 5,
+        "training_observations": 800,
+        "reserved_test_observations": 200,
+        "input_features": 14,
+        "training_dataset_integrity": true,
+        "model_reload_verification": true,
+        "output_files_verified": 13,
+        "hyperparameter_optimization_performed": false,
+        "test_dataset_loaded": false,
+        "final_model_selected": false
+    }
+}

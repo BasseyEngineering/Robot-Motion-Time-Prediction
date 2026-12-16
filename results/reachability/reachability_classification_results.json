@@ -1,0 +1,487 @@
+{
+    "project": "Robot Reachability Classification",
+    "notebook": "05_reachability_classification.ipynb",
+    "created_at": "2026-12-14T15:33:58.998460+01:00",
+    "status": "COMPLETED",
+    "configuration": {
+        "random_state": 42,
+        "cross_validation": "StratifiedKFold",
+        "cross_validation_folds": 5,
+        "training_observations": 4000,
+        "reserved_test_observations": 1000,
+        "input_features": [
+            "x_mm",
+            "y_mm",
+            "z_mm",
+            "qw",
+            "qx",
+            "qy",
+            "qz"
+        ],
+        "target": "reachable",
+        "positive_class": 1,
+        "class_mapping": {
+            "0": "Unreachable",
+            "1": "Reachable"
+        },
+        "training_class_counts": {
+            "0": 2555,
+            "1": 1445
+        },
+        "training_dataset_sha256": "96695d3c34abaa6dd40aac1cb78630f9e5b9b07176c924d3fe45b143731ad4bc",
+        "feature_scaling": "StandardScaler inside Logistic Regression pipeline",
+        "class_resampling_performed": false,
+        "hyperparameter_optimization_performed": false,
+        "test_dataset_loaded": false
+    },
+    "baseline": {
+        "model": "DummyClassifier",
+        "strategy": "most_frequent",
+        "cv_mean": {
+            "Accuracy": 0.63875,
+            "Balanced Accuracy": 0.5,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "ROC-AUC": 0.5
+        },
+        "cv_std": {
+            "Accuracy": 0.0,
+            "Balanced Accuracy": 0.0,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "ROC-AUC": 0.0
+        },
+        "confusion_matrix": [
+            [
+                2555,
+                0
+            ],
+            [
+                1445,
+                0
+            ]
+        ],
+        "model_path": "models/baseline/reachability_dummy_classifier.joblib"
+    },
+    "models": {
+        "Logistic Regression": {
+            "algorithm": "Pipeline",
+            "parameters": {
+                "memory": null,
+                "steps": [
+                    [
+                        "scaler",
+                        "StandardScaler()"
+                    ],
+                    [
+                        "classifier",
+                        "LogisticRegression(max_iter=1000, random_state=42)"
+                    ]
+                ],
+                "transform_input": null,
+                "verbose": false,
+                "scaler": "StandardScaler()",
+                "classifier": "LogisticRegression(max_iter=1000, random_state=42)",
+                "scaler__copy": true,
+                "scaler__with_mean": true,
+                "scaler__with_std": true,
+                "classifier__C": 1.0,
+                "classifier__class_weight": null,
+                "classifier__dual": false,
+                "classifier__fit_intercept": true,
+                "classifier__intercept_scaling": 1,
+                "classifier__l1_ratio": 0.0,
+                "classifier__max_iter": 1000,
+                "classifier__n_jobs": null,
+                "classifier__penalty": "deprecated",
+                "classifier__random_state": 42,
+                "classifier__solver": "lbfgs",
+                "classifier__tol": 0.0001,
+                "classifier__verbose": 0,
+                "classifier__warm_start": false
+            },
+            "summary": {
+                "Model": "Logistic Regression",
+                "Accuracy": 0.63875,
+                "Accuracy Std": 0.0,
+                "Train Accuracy": 0.63875,
+                "Balanced Accuracy": 0.5,
+                "Balanced Accuracy Std": 0.0,
+                "Train Balanced Accuracy": 0.5,
+                "Precision": 0.0,
+                "Precision Std": 0.0,
+                "Train Precision": 0.0,
+                "Recall": 0.0,
+                "Recall Std": 0.0,
+                "Train Recall": 0.0,
+                "F1": 0.0,
+                "F1 Std": 0.0,
+                "Train F1": 0.0,
+                "ROC-AUC": 0.51570365454804,
+                "ROC-AUC Std": 0.012342741897198835,
+                "Train ROC-AUC": 0.5300443021688934,
+                "True Negatives": 2555,
+                "False Positives": 0,
+                "False Negatives": 1445,
+                "True Positives": 0,
+                "False Positive Rate": 0.0,
+                "Specificity": 1.0,
+                "Accuracy Improvement (pp)": 0.0,
+                "Balanced Accuracy Improvement (pp)": 0.0,
+                "Accuracy Gap": 0.0,
+                "Balanced Accuracy Gap": 0.0,
+                "Evaluation Duration (s)": 0.09774995781481266
+            },
+            "oof_metrics": {
+                "Accuracy": 0.63875,
+                "Balanced Accuracy": 0.5,
+                "Precision": 0.0,
+                "Recall": 0.0,
+                "F1": 0.0,
+                "ROC-AUC": 0.5150863697614421
+            },
+            "confusion_matrix": [
+                [
+                    2555,
+                    0
+                ],
+                [
+                    1445,
+                    0
+                ]
+            ],
+            "classification_report": {
+                "Unreachable": {
+                    "precision": 0.63875,
+                    "recall": 1.0,
+                    "f1-score": 0.7795575896262396,
+                    "support": 2555.0
+                },
+                "Reachable": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 1445.0
+                },
+                "accuracy": 0.63875,
+                "macro avg": {
+                    "precision": 0.319375,
+                    "recall": 0.5,
+                    "f1-score": 0.3897787948131198,
+                    "support": 4000.0
+                },
+                "weighted avg": {
+                    "precision": 0.4080015625,
+                    "recall": 0.63875,
+                    "f1-score": 0.4979424103737605,
+                    "support": 4000.0
+                }
+            },
+            "model_path": "models/reachability/logistic_regression.joblib",
+            "cv_results_path": "results/reachability/tables/logistic_regression_cv_results.csv",
+            "confusion_matrix_path": "results/reachability/tables/logistic_regression_confusion_matrix.csv",
+            "classification_report_path": "results/reachability/tables/logistic_regression_classification_report.csv",
+            "reload_verified": true
+        },
+        "Decision Tree": {
+            "algorithm": "DecisionTreeClassifier",
+            "parameters": {
+                "ccp_alpha": 0.0,
+                "class_weight": null,
+                "criterion": "gini",
+                "max_depth": null,
+                "max_features": null,
+                "max_leaf_nodes": null,
+                "min_impurity_decrease": 0.0,
+                "min_samples_leaf": 1,
+                "min_samples_split": 2,
+                "min_weight_fraction_leaf": 0.0,
+                "monotonic_cst": null,
+                "random_state": 42,
+                "splitter": "best"
+            },
+            "summary": {
+                "Model": "Decision Tree",
+                "Accuracy": 0.7530000000000001,
+                "Accuracy Std": 0.019051738765792487,
+                "Train Accuracy": 1.0,
+                "Balanced Accuracy": 0.7292357071756986,
+                "Balanced Accuracy Std": 0.01848742321364606,
+                "Train Balanced Accuracy": 1.0,
+                "Precision": 0.6633888965894533,
+                "Precision Std": 0.030734644500226605,
+                "Train Precision": 1.0,
+                "Recall": 0.643598615916955,
+                "Recall Std": 0.017127153869570356,
+                "Train Recall": 1.0,
+                "F1": 0.6532720755816045,
+                "F1 Std": 0.023351067187461085,
+                "Train F1": 1.0,
+                "ROC-AUC": 0.7292357071756987,
+                "ROC-AUC Std": 0.018487423213646086,
+                "Train ROC-AUC": 1.0,
+                "True Negatives": 2082,
+                "False Positives": 473,
+                "False Negatives": 515,
+                "True Positives": 930,
+                "False Positive Rate": 0.18512720156555773,
+                "Specificity": 0.8148727984344423,
+                "Accuracy Improvement (pp)": 11.425000000000008,
+                "Balanced Accuracy Improvement (pp)": 22.923570717569863,
+                "Accuracy Gap": 0.2469999999999999,
+                "Balanced Accuracy Gap": 0.27076429282430137,
+                "Evaluation Duration (s)": 0.2047104157973081
+            },
+            "oof_metrics": {
+                "Accuracy": 0.753,
+                "Balanced Accuracy": 0.7292357071756986,
+                "Precision": 0.6628652886671419,
+                "Recall": 0.643598615916955,
+                "F1": 0.6530898876404494,
+                "ROC-AUC": 0.7292357071756987
+            },
+            "confusion_matrix": [
+                [
+                    2082,
+                    473
+                ],
+                [
+                    515,
+                    930
+                ]
+            ],
+            "classification_report": {
+                "Unreachable": {
+                    "precision": 0.8016942626107046,
+                    "recall": 0.8148727984344423,
+                    "f1-score": 0.8082298136645962,
+                    "support": 2555.0
+                },
+                "Reachable": {
+                    "precision": 0.6628652886671419,
+                    "recall": 0.643598615916955,
+                    "f1-score": 0.6530898876404494,
+                    "support": 1445.0
+                },
+                "accuracy": 0.753,
+                "macro avg": {
+                    "precision": 0.7322797756389232,
+                    "recall": 0.7292357071756986,
+                    "f1-score": 0.7306598506525228,
+                    "support": 4000.0
+                },
+                "weighted avg": {
+                    "precision": 0.7515422957735927,
+                    "recall": 0.753,
+                    "f1-score": 0.7521855153883732,
+                    "support": 4000.0
+                }
+            },
+            "model_path": "models/reachability/decision_tree_classifier.joblib",
+            "cv_results_path": "results/reachability/tables/decision_tree_cv_results.csv",
+            "confusion_matrix_path": "results/reachability/tables/decision_tree_confusion_matrix.csv",
+            "classification_report_path": "results/reachability/tables/decision_tree_classification_report.csv",
+            "reload_verified": true
+        },
+        "Random Forest": {
+            "algorithm": "RandomForestClassifier",
+            "parameters": {
+                "bootstrap": true,
+                "ccp_alpha": 0.0,
+                "class_weight": null,
+                "criterion": "gini",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "max_leaf_nodes": null,
+                "max_samples": null,
+                "min_impurity_decrease": 0.0,
+                "min_samples_leaf": 1,
+                "min_samples_split": 2,
+                "min_weight_fraction_leaf": 0.0,
+                "monotonic_cst": null,
+                "n_estimators": 100,
+                "n_jobs": -1,
+                "oob_score": false,
+                "random_state": 42,
+                "verbose": 0,
+                "warm_start": false
+            },
+            "summary": {
+                "Model": "Random Forest",
+                "Accuracy": 0.8350000000000002,
+                "Accuracy Std": 0.020785361435394875,
+                "Train Accuracy": 1.0,
+                "Balanced Accuracy": 0.8006392242634363,
+                "Balanced Accuracy Std": 0.022959946784266938,
+                "Train Balanced Accuracy": 1.0,
+                "Precision": 0.8351273593752347,
+                "Precision Std": 0.034372980330690625,
+                "Train Precision": 1.0,
+                "Recall": 0.6768166089965397,
+                "Recall Std": 0.03129527765977858,
+                "Train Recall": 1.0,
+                "F1": 0.7476428011478844,
+                "F1 Std": 0.03238468136918188,
+                "Train F1": 1.0,
+                "ROC-AUC": 0.9174743870150801,
+                "ROC-AUC Std": 0.014824624274955102,
+                "Train ROC-AUC": 1.0,
+                "True Negatives": 2362,
+                "False Positives": 193,
+                "False Negatives": 467,
+                "True Positives": 978,
+                "False Positive Rate": 0.07553816046966733,
+                "Specificity": 0.9244618395303327,
+                "Accuracy Improvement (pp)": 19.625000000000014,
+                "Balanced Accuracy Improvement (pp)": 30.063922426343627,
+                "Accuracy Gap": 0.1649999999999998,
+                "Balanced Accuracy Gap": 0.19936077573656374,
+                "Evaluation Duration (s)": 1.8357136668637395
+            },
+            "oof_metrics": {
+                "Accuracy": 0.835,
+                "Balanced Accuracy": 0.8006392242634363,
+                "Precision": 0.8351836037574722,
+                "Recall": 0.6768166089965398,
+                "F1": 0.7477064220183486,
+                "ROC-AUC": 0.9177154504025623
+            },
+            "confusion_matrix": [
+                [
+                    2362,
+                    193
+                ],
+                [
+                    467,
+                    978
+                ]
+            ],
+            "classification_report": {
+                "Unreachable": {
+                    "precision": 0.8349240014139272,
+                    "recall": 0.9244618395303327,
+                    "f1-score": 0.8774145616641902,
+                    "support": 2555.0
+                },
+                "Reachable": {
+                    "precision": 0.8351836037574722,
+                    "recall": 0.6768166089965398,
+                    "f1-score": 0.7477064220183486,
+                    "support": 1445.0
+                },
+                "accuracy": 0.835,
+                "macro avg": {
+                    "precision": 0.8350538025856997,
+                    "recall": 0.8006392242634363,
+                    "f1-score": 0.8125604918412694,
+                    "support": 4000.0
+                },
+                "weighted avg": {
+                    "precision": 0.8350177827605328,
+                    "recall": 0.835,
+                    "f1-score": 0.8305574962171299,
+                    "support": 4000.0
+                }
+            },
+            "model_path": "models/reachability/random_forest_classifier.joblib",
+            "cv_results_path": "results/reachability/tables/random_forest_cv_results.csv",
+            "confusion_matrix_path": "results/reachability/tables/random_forest_confusion_matrix.csv",
+            "classification_report_path": "results/reachability/tables/random_forest_classification_report.csv",
+            "reload_verified": true
+        }
+    },
+    "selected_candidate": {
+        "model": "Random Forest",
+        "selection_metric": "Mean validation balanced accuracy",
+        "secondary_selection_metric": "Mean validation ROC-AUC",
+        "selection_stage": "Initial model comparison",
+        "performance": {
+            "Model": "Random Forest",
+            "Accuracy": 0.8350000000000002,
+            "Accuracy Std": 0.020785361435394875,
+            "Train Accuracy": 1.0,
+            "Balanced Accuracy": 0.8006392242634363,
+            "Balanced Accuracy Std": 0.022959946784266938,
+            "Train Balanced Accuracy": 1.0,
+            "Precision": 0.8351273593752347,
+            "Precision Std": 0.034372980330690625,
+            "Train Precision": 1.0,
+            "Recall": 0.6768166089965397,
+            "Recall Std": 0.03129527765977858,
+            "Train Recall": 1.0,
+            "F1": 0.7476428011478844,
+            "F1 Std": 0.03238468136918188,
+            "Train F1": 1.0,
+            "ROC-AUC": 0.9174743870150801,
+            "ROC-AUC Std": 0.014824624274955102,
+            "Train ROC-AUC": 1.0,
+            "True Negatives": 2362,
+            "False Positives": 193,
+            "False Negatives": 467,
+            "True Positives": 978,
+            "False Positive Rate": 0.07553816046966733,
+            "Specificity": 0.9244618395303327,
+            "Accuracy Improvement (pp)": 19.625000000000014,
+            "Balanced Accuracy Improvement (pp)": 30.063922426343627,
+            "Accuracy Gap": 0.1649999999999998,
+            "Balanced Accuracy Gap": 0.19936077573656374,
+            "Evaluation Duration (s)": 1.8357136668637395
+        },
+        "model_path": "models/reachability/random_forest_classifier.joblib",
+        "final_model": false
+    },
+    "model_reload_verification": {
+        "Logistic Regression": true,
+        "Decision Tree": true,
+        "Random Forest": true
+    },
+    "output_files": [
+        "models/reachability/logistic_regression.joblib",
+        "models/reachability/decision_tree_classifier.joblib",
+        "models/reachability/random_forest_classifier.joblib",
+        "results/reachability/tables/classification_model_comparison.csv",
+        "results/reachability/tables/classification_generalization_comparison.csv",
+        "results/reachability/tables/classification_error_comparison.csv",
+        "results/reachability/tables/logistic_regression_cv_results.csv",
+        "results/reachability/tables/logistic_regression_confusion_matrix.csv",
+        "results/reachability/tables/logistic_regression_classification_report.csv",
+        "results/reachability/tables/decision_tree_cv_results.csv",
+        "results/reachability/tables/decision_tree_confusion_matrix.csv",
+        "results/reachability/tables/decision_tree_classification_report.csv",
+        "results/reachability/tables/random_forest_cv_results.csv",
+        "results/reachability/tables/random_forest_confusion_matrix.csv",
+        "results/reachability/tables/random_forest_classification_report.csv",
+        "results/reachability/tables/classification_oof_predictions.csv",
+        "results/reachability/figures/logistic_regression_confusion_matrix.png",
+        "results/reachability/figures/decision_tree_confusion_matrix.png",
+        "results/reachability/figures/random_forest_confusion_matrix.png",
+        "results/reachability/figures/classification_model_comparison.png",
+        "results/reachability/figures/classification_generalization_comparison.png",
+        "results/reachability/figures/classification_roc_comparison.png",
+        "results/reachability/figures/classification_error_comparison.png",
+        "results/reachability/reachability_classification_results.json"
+    ],
+    "next_notebook": "06_model_optimization.ipynb",
+    "completed_at": "2026-12-14T15:33:59.017934+01:00",
+    "final_verification": {
+        "predictive_models_trained": 3,
+        "total_models_including_baseline": 4,
+        "classification_models_saved": 3,
+        "cross_validation_folds": 5,
+        "training_observations": 4000,
+        "reserved_test_observations": 1000,
+        "approved_input_features": 7,
+        "out_of_fold_observations": 4000,
+        "figures_verified": 7,
+        "output_files_verified": 24,
+        "model_reload_verification": true,
+        "training_dataset_integrity": true,
+        "training_dataset_modified": false,
+        "class_resampling_performed": false,
+        "hyperparameter_optimization_performed": false,
+        "test_dataset_loaded": false,
+        "final_model_selected": false
+    }
+}

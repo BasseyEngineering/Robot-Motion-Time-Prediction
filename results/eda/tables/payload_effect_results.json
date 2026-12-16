@@ -1,0 +1,32 @@
+{
+    "reference_payload_kg": 0.0,
+    "payload_levels_kg": [
+        0.0,
+        1.0625,
+        2.125,
+        3.1875,
+        4.25
+    ],
+    "observations": 800,
+    "matched_conditions": 160,
+    "reference_mean_time_s": 0.9319000000000001,
+    "mean_time_by_payload": {
+        "0.0": 0.9319000000000001,
+        "1.0625": 0.93875,
+        "2.125": 0.9452999999999999,
+        "3.1875": 0.9524250000000001,
+        "4.25": 0.96215
+    },
+    "mean_time_change_percent": {
+        "0.0": 0.0,
+        "1.0625": 0.7350574095932945,
+        "2.125": 1.4379225238759368,
+        "3.1875": 2.2024895375040257,
+        "4.25": 3.2460564438244326
+    },
+    "nondecreasing_conditions": 101,
+    "unchanged_conditions": 4,
+    "maximum_matched_time_range_s": 0.132,
+    "mean_matched_time_range_s": 0.031400000000000004,
+    "numerical_equality_tolerance_s": 1e-09
+}

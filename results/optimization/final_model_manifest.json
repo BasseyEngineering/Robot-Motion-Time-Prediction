@@ -1,0 +1,141 @@
+{
+    "project": "IOM600 Robot Machine Learning Projects",
+    "created_at": "2026-12-14T15:35:32.799201+01:00",
+    "status": "MODELS_SAVED_AND_VERIFIED",
+    "robot": "ABB IRB 1200-5/0.9",
+    "software_environment": {
+        "python": "3.14.6",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit_learn": "1.9.1",
+        "joblib": "1.6.0"
+    },
+    "motion_time": {
+        "task": "regression",
+        "algorithm": "RandomForestRegressor",
+        "model_path": "models/final/final_motion_time_model.joblib",
+        "model_sha256": "7af80be4f3bbc45950962426ce310f438533bf77f3bf20d0adc10c17b16b4d48",
+        "input_features": [
+            "velocity_mm_s",
+            "load_kg",
+            "delta_j1",
+            "delta_j2",
+            "delta_j3",
+            "delta_j4",
+            "delta_j5",
+            "delta_j6",
+            "total_joint_displacement_deg",
+            "max_joint_displacement_deg",
+            "tcp_distance_mm",
+            "tcp_distance_velocity_ratio_s"
+        ],
+        "number_of_features": 12,
+        "feature_configuration": "Engineering Features Only",
+        "feature_preprocessing_required": true,
+        "feature_preprocessing_note": "Reproduce the deterministic engineering feature construction from Notebook 06 before selecting model input columns. TCP coordinates must be obtained from forward kinematics without using measured movement time.",
+        "target": "movement_time_s",
+        "target_unit": "seconds",
+        "training_observations": 800,
+        "reserved_test_observations": 200,
+        "training_dataset_sha256": "867ce5357c27d34322a0c375398e35dd676010d6c7a7409afd1717dd15b13278",
+        "hyperparameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "criterion": "squared_error",
+            "max_depth": 10,
+            "max_features": 0.75,
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 100,
+            "n_jobs": -1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+        },
+        "validation_metrics": {
+            "MAE (s)": 0.12997,
+            "RMSE (s)": 0.210048,
+            "R2": 0.882765
+        },
+        "reload_verified": true
+    },
+    "reachability": {
+        "task": "binary_classification",
+        "algorithm": "RandomForestClassifier",
+        "model_path": "models/final/final_reachability_model.joblib",
+        "model_sha256": "5ba28a9b46fde74242da87e8d1f382c775ff738660d3092f1e7771689facf0b7",
+        "input_features": [
+            "x_mm",
+            "y_mm",
+            "z_mm",
+            "qw",
+            "qx",
+            "qy",
+            "qz"
+        ],
+        "number_of_features": 7,
+        "feature_configuration": "Original",
+        "feature_preprocessing_required": false,
+        "target": "reachable",
+        "class_mapping": {
+            "0": "Unreachable",
+            "1": "Reachable"
+        },
+        "positive_class": 1,
+        "classification_threshold": 0.5,
+        "decision_rule": "Reachable if predicted probability > threshold",
+        "training_observations": 4000,
+        "reserved_test_observations": 1000,
+        "training_dataset_sha256": "96695d3c34abaa6dd40aac1cb78630f9e5b9b07176c924d3fe45b143731ad4bc",
+        "hyperparameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": 1.0,
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 200,
+            "n_jobs": -1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+        },
+        "validation_metrics": {
+            "Accuracy": 0.8404999999999999,
+            "Balanced Accuracy": 0.8339574347063564,
+            "Precision": 0.7628814522285244,
+            "Recall": 0.8103806228373702,
+            "F1": 0.7858547157963682,
+            "ROC-AUC": 0.9102093053176145
+        },
+        "validation_confusion_matrix": [
+            [
+                2191,
+                364
+            ],
+            [
+                274,
+                1171
+            ]
+        ],
+        "probability_reload_verified": true,
+        "prediction_reload_verified": true,
+        "label_scope": "Controller-defined kinematic reachability, not collision-free trajectory feasibility"
+    },
+    "independent_testing_completed": false,
+    "next_notebook": "07_final_model_evaluation.ipynb"
+}

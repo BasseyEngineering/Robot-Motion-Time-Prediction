@@ -1,0 +1,125 @@
+{
+    "notebook": "03_baseline_models.ipynb",
+    "created_at": "2026-12-14T15:33:49.621262+01:00",
+    "status": "COMPLETED",
+    "configuration": {
+        "random_state": 42,
+        "cross_validation_folds": 5,
+        "reserved_test_fraction": 0.2,
+        "test_datasets_loaded": false
+    },
+    "motion_time": {
+        "task": "regression",
+        "model": "DummyRegressor",
+        "strategy": "mean",
+        "cross_validation": "GroupKFold",
+        "training_observations": 800,
+        "training_groups": 40,
+        "input_features": [
+            "start_j1",
+            "start_j2",
+            "start_j3",
+            "start_j4",
+            "start_j5",
+            "start_j6",
+            "end_j1",
+            "end_j2",
+            "end_j3",
+            "end_j4",
+            "end_j5",
+            "end_j6",
+            "velocity_mm_s",
+            "load_kg"
+        ],
+        "target": "movement_time_s",
+        "constant_prediction_s": 0.946105,
+        "cv_mean": {
+            "MAE (s)": 0.49391384375,
+            "RMSE (s)": 0.6546736566163064,
+            "R2": -0.05564002026769037
+        },
+        "cv_std": {
+            "MAE (s)": 0.08293513949787937,
+            "RMSE (s)": 0.16398038744488402,
+            "R2": 0.07028404198163052
+        },
+        "oof_metrics": {
+            "MAE (s)": 0.49391384375,
+            "RMSE (s)": 0.6709018189277959,
+            "R2": -0.01608799642811043
+        },
+        "model_path": "models/baseline/motion_time_dummy_regressor.joblib"
+    },
+    "reachability": {
+        "task": "binary_classification",
+        "model": "DummyClassifier",
+        "strategy": "most_frequent",
+        "cross_validation": "StratifiedKFold",
+        "training_observations": 4000,
+        "input_features": [
+            "x_mm",
+            "y_mm",
+            "z_mm",
+            "qw",
+            "qx",
+            "qy",
+            "qz"
+        ],
+        "target": "reachable",
+        "positive_class": 1,
+        "majority_class": 0,
+        "cv_mean": {
+            "Accuracy": 0.63875,
+            "Balanced Accuracy": 0.5,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "ROC-AUC": 0.5
+        },
+        "cv_std": {
+            "Accuracy": 0.0,
+            "Balanced Accuracy": 0.0,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "ROC-AUC": 0.0
+        },
+        "oof_metrics": {
+            "Accuracy": 0.63875,
+            "Balanced Accuracy": 0.5,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1": 0.0,
+            "ROC-AUC": 0.5
+        },
+        "confusion_matrix": [
+            [
+                2555,
+                0
+            ],
+            [
+                1445,
+                0
+            ]
+        ],
+        "true_negatives": 2555,
+        "false_positives": 0,
+        "false_negatives": 1445,
+        "true_positives": 0,
+        "model_path": "models/baseline/reachability_dummy_classifier.joblib"
+    },
+    "completed_at": "2026-12-14T15:33:49.646800+01:00",
+    "final_verification": {
+        "baseline_models_trained": 2,
+        "baseline_models_saved": 2,
+        "cross_validation_folds_per_project": 5,
+        "total_training_observations": 4800,
+        "total_reserved_test_observations": 1200,
+        "training_dataset_integrity": true,
+        "model_reload_verification": true,
+        "output_files_verified": 11,
+        "training_datasets_modified": false,
+        "test_datasets_loaded": false
+    },
+    "next_notebook": "04_motion_time_prediction.ipynb"
+}

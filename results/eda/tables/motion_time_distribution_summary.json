@@ -1,0 +1,18 @@
+{
+    "observations": 800,
+    "minimum_s": 0.276,
+    "maximum_s": 3.388,
+    "mean_s": 0.946105,
+    "median_s": 0.672,
+    "standard_deviation_s": 0.6659857132009175,
+    "q1_s": 0.499,
+    "q3_s": 1.142,
+    "iqr_s": 0.6429999999999999,
+    "percentile_90_s": 1.8288000000000002,
+    "percentile_95_s": 2.4235999999999893,
+    "skewness": 1.834908063220893,
+    "excess_kurtosis": 2.928006153764936,
+    "coefficient_of_variation_percent": 70.39236799307874,
+    "percentage_below_1_second": 71.375,
+    "percentage_below_2_seconds": 91.25
+}

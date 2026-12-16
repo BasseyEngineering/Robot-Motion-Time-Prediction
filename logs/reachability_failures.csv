@@ -1,0 +1,2 @@
+sample_id,timestamp,x_mm,y_mm,z_mm,qw,qx,qy,qz,reason
+R00012,2026-12-14T04:08:40.570220+01:00,-82.296,-470.24,19.267,0.31812547571779914,0.12912903711921925,0.8096614156454316,0.47599397631380047,Unverified unreachable response: a joint would pass its limit

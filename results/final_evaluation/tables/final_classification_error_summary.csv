@@ -1,0 +1,6 @@
+Outcome,Baseline,Optimized,Change
+True Negatives,639,537,-102
+False Positives,0,102,102
+False Negatives,361,73,-288
+True Positives,0,288,288
+Total Errors,361,175,-186

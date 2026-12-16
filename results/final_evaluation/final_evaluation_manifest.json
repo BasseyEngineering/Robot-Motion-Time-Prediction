@@ -1,0 +1,345 @@
+{
+    "project": "IOM600 Robot Machine Learning Projects",
+    "notebook": "07_final_model_evaluation.ipynb",
+    "status": "ARTIFACTS_SAVED_AND_VERIFIED",
+    "created_at": "2026-12-14T15:50:17.378654+01:00",
+    "robot": "ABB IRB 1200-5/0.9",
+    "software_environment": {
+        "python": "3.14.6",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit_learn": "1.9.1",
+        "joblib": "1.6.0"
+    },
+    "dataset_summary": {
+        "total_observations": 6000,
+        "training_observations": 4800,
+        "independent_test_observations": 1200,
+        "independent_test_fraction": 0.2
+    },
+    "final_models": {
+        "motion_time": {
+            "path": "models/final/final_motion_time_model.joblib",
+            "sha256": "7af80be4f3bbc45950962426ce310f438533bf77f3bf20d0adc10c17b16b4d48",
+            "independent_evaluation_completed": true
+        },
+        "reachability": {
+            "path": "models/final/final_reachability_model.joblib",
+            "sha256": "5ba28a9b46fde74242da87e8d1f382c775ff738660d3092f1e7771689facf0b7",
+            "classification_threshold": 0.5,
+            "independent_evaluation_completed": true
+        }
+    },
+    "protected_file_integrity": {
+        "Motion training dataset": true,
+        "Motion test dataset": true,
+        "Reachability training dataset": true,
+        "Reachability test dataset": true,
+        "Final regression model": true,
+        "Final classification model": true
+    },
+    "artifacts": [
+        {
+            "filename": "motion_time_test_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/motion_time_test_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 494,
+            "sha256": "e07bbb188472d49a4f0babe1a81111498e0cfd0d4ef1b2ff4c2980f10b6901ca",
+            "rows": 2,
+            "columns": 11,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_validation_test_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/motion_time_validation_test_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 231,
+            "sha256": "d367cf002047bfe98ee7fb616a9471bbe9db8404944186dbbe889ae773a167ce",
+            "rows": 3,
+            "columns": 4,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_group_performance.csv",
+            "relative_path": "results/final_evaluation/tables/motion_time_group_performance.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 716,
+            "sha256": "cad04c2e57f55960ae9fa65e78dab4d7122e506f5878bf090ce9b5534d5aa83f",
+            "rows": 10,
+            "columns": 5,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_largest_test_errors.csv",
+            "relative_path": "results/final_evaluation/tables/motion_time_largest_test_errors.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 1487,
+            "sha256": "c40199df6c390f1a5bf6bab8fdf9b73787e7b9863758a05631e678ed30722b4b",
+            "rows": 10,
+            "columns": 11,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_test_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_test_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 433,
+            "sha256": "e4b2d87166896c09ea2a70e6662269cb15d7efa5b69455842e9e0067918368fe",
+            "rows": 2,
+            "columns": 16,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_validation_test_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_validation_test_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 462,
+            "sha256": "16c24ff5691734850b89db0bf9fb926873e70a8e3ccabb5d6390a2c7e55ee181",
+            "rows": 6,
+            "columns": 4,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_baseline_confusion_matrix.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_baseline_confusion_matrix.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 91,
+            "sha256": "47ee880f49ebd480ba4ce197cbcb6a27d9edf94b0a4c6d71e3f2b4cdc0d8ccf7",
+            "rows": 2,
+            "columns": 2,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_final_confusion_matrix.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_final_confusion_matrix.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 94,
+            "sha256": "8bbd74fbae9ec532e75e02228cf96ae9bd9c31125ad19d0ed9e2d8a3b372638d",
+            "rows": 2,
+            "columns": 2,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_final_classification_report.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_final_classification_report.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 354,
+            "sha256": "0dd2df1b2a98f4943aaa304c32738e1b4d62891f602947f7f60568e355753d76",
+            "rows": 5,
+            "columns": 4,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_baseline_classification_report.csv",
+            "relative_path": "results/final_evaluation/tables/reachability_baseline_classification_report.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 256,
+            "sha256": "31b42115de72bb14853f11a937294f058ded95ddf7ed5a96269ebcba7651298d",
+            "rows": 5,
+            "columns": 4,
+            "reload_verified": true
+        },
+        {
+            "filename": "consolidated_regression_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/consolidated_regression_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 373,
+            "sha256": "0472cf42bbe7944e508f22d940de3cb5c1a10b92869da992132933acabeb53c1",
+            "rows": 3,
+            "columns": 6,
+            "reload_verified": true
+        },
+        {
+            "filename": "consolidated_classification_comparison.csv",
+            "relative_path": "results/final_evaluation/tables/consolidated_classification_comparison.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 552,
+            "sha256": "aed4d12d32f8ac8eef504a68ce42bc898df1be67d3407f1bae9f879c0769170a",
+            "rows": 6,
+            "columns": 6,
+            "reload_verified": true
+        },
+        {
+            "filename": "final_project_configuration.csv",
+            "relative_path": "results/final_evaluation/tables/final_project_configuration.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 521,
+            "sha256": "9cacf647451e102851eeedea8a3fb043e5ceb4b7462016ab8f919537e042caa1",
+            "rows": 2,
+            "columns": 13,
+            "reload_verified": true
+        },
+        {
+            "filename": "final_project_performance_summary.csv",
+            "relative_path": "results/final_evaluation/tables/final_project_performance_summary.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 405,
+            "sha256": "b671f4e3bf2cedf8d15991ac3100210cedea6cfebd41dd2dce7785779b30ab21",
+            "rows": 2,
+            "columns": 9,
+            "reload_verified": true
+        },
+        {
+            "filename": "final_classification_error_summary.csv",
+            "relative_path": "results/final_evaluation/tables/final_classification_error_summary.csv",
+            "artifact_type": "table",
+            "file_size_bytes": 167,
+            "sha256": "e663b6f23294263af93b61ac342f357b51c7ea906f111390ca7441ca00573ae5",
+            "rows": 5,
+            "columns": 4,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_independent_test_predictions.csv",
+            "relative_path": "results/final_evaluation/predictions/motion_time_independent_test_predictions.csv",
+            "artifact_type": "predictions",
+            "file_size_bytes": 27491,
+            "sha256": "58dd037a3b05fc81b83ee6db2be7531903d07f62a3034c4d9a8a3cab602ae6b9",
+            "rows": 200,
+            "columns": 11,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_independent_test_predictions.csv",
+            "relative_path": "results/final_evaluation/predictions/reachability_independent_test_predictions.csv",
+            "artifact_type": "predictions",
+            "file_size_bytes": 150573,
+            "sha256": "09d2a226dfac6accdd78e09489603feaad5611b1ea3b82e277918ed38811f636",
+            "rows": 1000,
+            "columns": 16,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_actual_vs_predicted.png",
+            "relative_path": "results/final_evaluation/figures/motion_time_actual_vs_predicted.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 184387,
+            "sha256": "d5970d07a47af56efa1ae8423ef80f934575d07c46a04d1fb0ad73de95ace705",
+            "width_pixels": 2030,
+            "height_pixels": 2068,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_prediction_errors.png",
+            "relative_path": "results/final_evaluation/figures/motion_time_prediction_errors.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 224305,
+            "sha256": "027abb3f0611748b22cfab432543cf52b61b9339fc5322d94c98ce6c4426500f",
+            "width_pixels": 2969,
+            "height_pixels": 1468,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "motion_time_error_comparison.png",
+            "relative_path": "results/final_evaluation/figures/motion_time_error_comparison.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 98268,
+            "sha256": "d1b5d496515423c7dbcd430ea9d7c56e71bd345edef6dd47cb8328a4c7f74f7e",
+            "width_pixels": 2670,
+            "height_pixels": 1469,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_confusion_matrices.png",
+            "relative_path": "results/final_evaluation/figures/reachability_confusion_matrices.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 130568,
+            "sha256": "46ff298c6e331148ddfda7e2f0e4390a8f6e439bac49c2002f5ae8a9303589a0",
+            "width_pixels": 3282,
+            "height_pixels": 1483,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_roc_curves.png",
+            "relative_path": "results/final_evaluation/figures/reachability_roc_curves.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 183533,
+            "sha256": "21411ce4a0daf8feb68bd5a2db78cd5bb84d6b7a0ffca9144a26df8f26b7f3eb",
+            "width_pixels": 2370,
+            "height_pixels": 1768,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_metric_comparison.png",
+            "relative_path": "results/final_evaluation/figures/reachability_metric_comparison.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 147834,
+            "sha256": "3a55b4615c887a689d9590586960aaffe1ede13418f31b38028ecb502b9f6dc2",
+            "width_pixels": 3570,
+            "height_pixels": 1765,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "reachability_error_comparison.png",
+            "relative_path": "results/final_evaluation/figures/reachability_error_comparison.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 97517,
+            "sha256": "74da83696a82e89519f555e9e392c4c93c28f105e6b27ab5dd5cdc7427b01d34",
+            "width_pixels": 2369,
+            "height_pixels": 1468,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "consolidated_regression_performance.png",
+            "relative_path": "results/final_evaluation/figures/consolidated_regression_performance.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 126884,
+            "sha256": "a6599a717591e9e2f1ca734d49c7cbe6db6b9bbbc48696531ede8b4e4122f4d2",
+            "width_pixels": 2970,
+            "height_pixels": 1768,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "consolidated_classification_performance.png",
+            "relative_path": "results/final_evaluation/figures/consolidated_classification_performance.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 182744,
+            "sha256": "b400f0a687dc920a906e6619331d2240676be84a8fd9984b4877100b53a0aa0e",
+            "width_pixels": 4170,
+            "height_pixels": 1765,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "final_dataset_allocation.png",
+            "relative_path": "results/final_evaluation/figures/final_dataset_allocation.png",
+            "artifact_type": "figure",
+            "file_size_bytes": 91958,
+            "sha256": "3e7ddd43d76f06ca0e2cf774966cb1dd920fd12040590c53cc6827adf83f9216",
+            "width_pixels": 2669,
+            "height_pixels": 1468,
+            "dpi": 300,
+            "reload_verified": true
+        },
+        {
+            "filename": "final_project_summary.md",
+            "relative_path": "results/final_evaluation/final_project_summary.md",
+            "artifact_type": "summary",
+            "file_size_bytes": 3706,
+            "sha256": "94fa9f5eec9de03c21c4490ada30b13ae00aed39e70a9d5dd757f19d7ff6dee0",
+            "reload_verified": true
+        },
+        {
+            "filename": "final_evaluation_results.json",
+            "relative_path": "results/final_evaluation/final_evaluation_results.json",
+            "artifact_type": "results",
+            "file_size_bytes": 29290,
+            "sha256": "181c8d1b0508376192cc7f6a123a0637ac9526abd136f6106a4d9a513da61812",
+            "reload_verified": true
+        }
+    ],
+    "registered_artifact_count": 29,
+    "total_output_files_including_manifest": 30,
+    "manifest_self_hash_included": false,
+    "independent_testing_completed": true,
+    "additional_training_performed": false,
+    "technical_evaluation_completed": true
+}

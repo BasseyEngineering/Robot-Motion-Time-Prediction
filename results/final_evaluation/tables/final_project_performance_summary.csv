@@ -1,0 +1,3 @@
+Project,Task,Primary Metric,Baseline Validation,Baseline Test,Optimized Validation,Optimized Test,Improvement Over Baseline,Test Observations
+Project 1,Movement Time Prediction,RMSE (s),0.6546736566163064,0.6613080973532685,0.210048,0.07976145845921828,87.94% reduction,200
+Project 2,Reachability Classification,Balanced Accuracy,0.5,0.5,0.8339574347063564,0.8190797601862329,31.91 percentage points,1000

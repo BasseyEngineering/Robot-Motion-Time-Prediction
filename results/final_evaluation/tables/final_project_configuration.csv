@@ -1,0 +1,3 @@
+Project,Task,Learning Type,Robot,Total Observations,Training Observations,Independent Test Observations,Test Fraction,Cross-validation,Baseline,Final Model,Final Input Features,Primary Metric
+Project 1,Movement Time Prediction,Regression,ABB IRB 1200-5/0.9,1000,800,200,0.2,5-fold GroupKFold,DummyRegressor,RandomForestRegressor,12,RMSE (s)
+Project 2,Reachability Classification,Binary Classification,ABB IRB 1200-5/0.9,5000,4000,1000,0.2,5-fold StratifiedKFold,DummyClassifier,RandomForestClassifier,7,Balanced Accuracy

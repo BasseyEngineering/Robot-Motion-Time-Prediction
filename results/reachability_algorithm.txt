@@ -1,0 +1,47 @@
+﻿    ! Command 3: can the robot reach rt_query with the tool api_tool? The robot does not move.
+    ! A pose can often be reached in several arm configurations (cfx 0-7), so all 8 are tried.
+    ! cf4 = cf6 = 0 always gives axis 4/6 values inside the limits; axis 1 needs cf1 = -1
+    ! and, if that fails, cf1 = 0. status = 0 if reachable, else 1145 (out of reach) or
+    ! 1075 (a joint would pass its limit).
+    PROC Reachability()
+        VAR robtarget rt;
+        VAR jointtarget jt_k;
+        VAR num bit:=1;
+        VAR num e;
+        VAR num err:=0;
+
+        reach_mask:=0;
+        rt:=rt_query;
+        ! CalcJointT stops the program (cannot be caught) if the quaternion is not normalised
+        rt.rot:=NOrient(rt.rot);
+        rt.robconf:=[0,0,0,0];
+        FOR k FROM 0 TO 7 DO
+            rt.robconf.cfx:=k;
+            rt.robconf.cf1:=-1;
+            e:=TryCalcJointT(rt,jt_k);
+            IF e<>0 THEN
+                rt.robconf.cf1:=0;
+                e:=TryCalcJointT(rt,jt_k);
+            ENDIF
+            IF e=0 THEN
+                IF reach_mask=0 jt_result:=jt_k;
+                reach_mask:=reach_mask+bit;
+            ELSEIF err=0 OR e<err THEN
+                ! keep 1075 (joint limit) over 1145 (out of reach)
+                err:=e;
+            ENDIF
+            bit:=bit*2;
+        ENDFOR
+        IF reach_mask>0 err:=0;
+        status:=err;
+    ENDPROC
+
+    ! Inverse kinematics of one robtarget: 0 if it has a solution, else the error number
+    FUNC num TryCalcJointT(robtarget rt,INOUT jointtarget jt)
+        jt:=CalcJointT(rt,api_tool\WObj:=wobj0);
+        RETURN 0;
+    ERROR
+        SkipWarn;
+        RETURN ERRNO;
+    ENDFUNC
+ENDMODULE

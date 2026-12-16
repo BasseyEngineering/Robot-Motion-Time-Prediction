@@ -1,0 +1,17 @@
+{
+    "timestamp": "2026-12-14T04:31:33.732077+01:00",
+    "status": "COMPLETE",
+    "planned_observations": 5000,
+    "completed_observations": 5000,
+    "remaining_observations": 0,
+    "new_records_this_run": 4000,
+    "failures_this_run": 0,
+    "reachable_count": 1806,
+    "unreachable_count": 3194,
+    "reachable_percentage": 36.12,
+    "unreachable_percentage": 63.88,
+    "completion_percentage": 100.0,
+    "session_duration_seconds": 499.54,
+    "dataset_file": "C:\\Users\\ndba0001\\Documents\\IOM600_Experimental_Data\\data\\raw\\reachability_dataset.csv",
+    "failure_log": "C:\\Users\\ndba0001\\Documents\\IOM600_Experimental_Data\\logs\\reachability_failures.csv"
+}

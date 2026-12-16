@@ -1,0 +1,5 @@
+Model,True Negatives,False Positives,False Negatives,True Positives,False Positive Rate,Specificity,Total Errors
+Random Forest,2362,193,467,978,0.07553816046966733,0.9244618395303327,660
+Decision Tree,2082,473,515,930,0.18512720156555773,0.8148727984344423,988
+Logistic Regression,2555,0,1445,0,0.0,1.0,1445
+DummyClassifier,2555,0,1445,0,0.0,1.0,1445

@@ -1,0 +1,26 @@
+{
+    "reference_velocity_mm_s": 500,
+    "velocity_levels_mm_s": [
+        500,
+        1000,
+        2000,
+        3000
+    ],
+    "observations": 800,
+    "matched_conditions": 200,
+    "reference_mean_time_s": 1.67542,
+    "mean_time_by_velocity": {
+        "500": 1.67542,
+        "1000": 0.93566,
+        "2000": 0.61832,
+        "3000": 0.5550200000000001
+    },
+    "mean_time_reduction_percent": {
+        "500": 0.0,
+        "1000": 44.15370474269138,
+        "2000": 63.09462701889675,
+        "3000": 66.87278413770875
+    },
+    "monotonic_conditions": 199,
+    "monotonic_conditions_percent": 99.5
+}

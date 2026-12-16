@@ -1,0 +1,157 @@
+{
+    "project": "IOM600 Robot Machine Learning Projects",
+    "notebook": "01_dataset_verification.ipynb",
+    "status": "COMPLETED",
+    "partition_created_at": "2026-12-14T13:29:34.036004+01:00",
+    "robot": {
+        "model": "ABB IRB 1200-5/0.9",
+        "simulation_software": "RobotStudio 2025.5",
+        "robotware_version": "6.16.04.00"
+    },
+    "dataset_overview": {
+        "total_observations": 6000,
+        "total_training_observations": 4800,
+        "total_testing_observations": 1200,
+        "observations_removed": 0,
+        "dataset_retention_percentage": 100.0
+    },
+    "project_1_motion_time": {
+        "task": "Regression",
+        "observations": 1000,
+        "training_observations": 800,
+        "testing_observations": 200,
+        "fundamental_features": [
+            "start_j1",
+            "start_j2",
+            "start_j3",
+            "start_j4",
+            "start_j5",
+            "start_j6",
+            "end_j1",
+            "end_j2",
+            "end_j3",
+            "end_j4",
+            "end_j5",
+            "end_j6",
+            "velocity_mm_s",
+            "load_kg"
+        ],
+        "feature_count": 14,
+        "target": "movement_time_s",
+        "target_unit": "seconds",
+        "invalid_targets": 0,
+        "movement_pairs": 50,
+        "training_movement_pairs": 40,
+        "testing_movement_pairs": 10,
+        "movement_pair_overlap": 0,
+        "velocity_levels_mm_s": [
+            500.0,
+            1000.0,
+            2000.0,
+            3000.0
+        ],
+        "payload_levels_kg": [
+            0.0,
+            1.0625,
+            2.125,
+            3.1875,
+            4.25
+        ],
+        "split_method": "GroupShuffleSplit"
+    },
+    "project_2_reachability": {
+        "task": "Binary classification",
+        "observations": 5000,
+        "training_observations": 4000,
+        "testing_observations": 1000,
+        "features": [
+            "x_mm",
+            "y_mm",
+            "z_mm",
+            "qw",
+            "qx",
+            "qy",
+            "qz"
+        ],
+        "feature_count": 7,
+        "target": "reachable",
+        "original_class_counts": {
+            "0": 3194,
+            "1": 1806
+        },
+        "training_class_counts": {
+            "0": 2555,
+            "1": 1445
+        },
+        "testing_class_counts": {
+            "0": 639,
+            "1": 361
+        },
+        "invalid_quaternions": 0,
+        "maximum_quaternion_error": 2.220446049250313e-16,
+        "equivalent_pose_overlap": 0,
+        "split_method": "Stratified random split"
+    },
+    "validation": {
+        "total_checks": 65,
+        "passed_checks": 65,
+        "failed_checks": 0,
+        "stages": {
+            "Motion time structural validation": {
+                "passed": 15,
+                "total": 15,
+                "failed": []
+            },
+            "Reachability integrity validation": {
+                "passed": 17,
+                "total": 17,
+                "failed": []
+            },
+            "Fundamental data leakage assessment": {
+                "passed": 9,
+                "total": 9,
+                "failed": []
+            },
+            "Partition integrity verification": {
+                "passed": 18,
+                "total": 18,
+                "failed": []
+            },
+            "Saved CSV verification": {
+                "passed": 6,
+                "total": 6,
+                "failed": []
+            }
+        },
+        "saved_file_integrity": {
+            "motion_time_train.csv": true,
+            "motion_time_test.csv": true,
+            "reachability_train.csv": true,
+            "reachability_test.csv": true,
+            "motion_time_split_assignments.csv": true,
+            "reachability_split_assignments.csv": true
+        }
+    },
+    "reproducibility": {
+        "random_state": 42,
+        "training_fraction": 0.8,
+        "testing_fraction": 0.2,
+        "motion_split_reproducible": true,
+        "reachability_split_reproducible": true
+    },
+    "data_protection": {
+        "motion_raw_dataset_unchanged": true,
+        "reachability_raw_dataset_unchanged": true,
+        "feature_scaling_performed": false,
+        "models_trained": false,
+        "test_sets_reserved": true
+    },
+    "limitations": [
+        "Data collected using a virtual robot controller.",
+        "Motion time generalization is evaluated using held-out movement pairs within the sampled experimental conditions.",
+        "Reachability labels represent controller-defined kinematic reachability, not collision-free trajectory feasibility.",
+        "Additional Cartesian and engineering-derived feature provenance requires further source review.",
+        "Dataset validation does not establish machine learning prediction accuracy."
+    ],
+    "next_notebook": "02_exploratory_data_analysis.ipynb"
+}

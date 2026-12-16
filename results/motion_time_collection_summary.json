@@ -1,0 +1,13 @@
+{
+    "timestamp": "2026-12-14T03:54:43.193238+01:00",
+    "status": "COMPLETE",
+    "planned_observations": 1000,
+    "completed_observations": 1000,
+    "remaining_observations": 0,
+    "new_records_this_run": 1000,
+    "failures_this_run": 0,
+    "completion_percentage": 100.0,
+    "session_duration_seconds": 2319.07,
+    "dataset_file": "C:\\Users\\ndba0001\\Documents\\IOM600_Experimental_Data\\data\\raw\\motion_time_dataset.csv",
+    "failure_log": "C:\\Users\\ndba0001\\Documents\\IOM600_Experimental_Data\\logs\\motion_time_failures.csv"
+}

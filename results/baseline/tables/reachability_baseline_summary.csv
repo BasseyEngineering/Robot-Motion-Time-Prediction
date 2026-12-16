@@ -1,0 +1,7 @@
+Metric,CV Mean,CV Std
+Accuracy,0.63875,0.0
+Balanced Accuracy,0.5,0.0
+Precision,0.0,0.0
+Recall,0.0,0.0
+F1,0.0,0.0
+ROC-AUC,0.5,0.0
